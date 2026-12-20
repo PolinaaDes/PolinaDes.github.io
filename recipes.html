@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Каталог наборов рецептов для домашней кухни: готовые идеи блюд из курицы, творога, овощей и других продуктов.">
+  <title>Наборы рецептов — Повар</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="fonts/font-awesome/css/font-awesome.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Open+Sans:wght@400;600&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --recipe-green: #72a411; --recipe-dark: #222; --recipe-muted: #777; --recipe-pale: #f6f6f2; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Raleway, sans-serif; color: var(--recipe-muted); }
+    #menu { background: rgba(25, 25, 25, .94); border: 0; }
+    #menu .navbar-brand { color: var(--recipe-green); font-family: "Dancing Script", cursive; font-size: 34px; font-weight: 700; }
+    #menu .navbar-nav > li > a { color: #eee; font-size: 13px; font-weight: 500; text-transform: uppercase; }
+    #menu .navbar-nav > li > a:hover, #menu .navbar-nav > li > a:focus { color: var(--recipe-green); }
+    .catalog-hero { position: relative; min-height: 340px; padding: 125px 15px 70px; color: white; text-align: center; background: linear-gradient(rgba(0,0,0,.60),rgba(0,0,0,.60)), url("img/menu-bg.jpg") center 48% / cover no-repeat; }
+    .catalog-hero h1 { margin: 0 0 12px; color: #fff; font-family: "Dancing Script", cursive; font-size: clamp(48px, 8vw, 76px); font-weight: 700; }
+    .catalog-hero p { margin: 0 auto; max-width: 720px; color: rgba(255,255,255,.9); font-size: 20px; }
+    .catalog { padding: 62px 0 78px; background: #fff; }
+    .catalog-heading { margin: 0 0 12px; color: #333; font-size: 34px; font-weight: 600; text-align: center; text-transform: uppercase; }
+    .catalog-lead { max-width: 720px; margin: 0 auto 34px; font-size: 16px; text-align: center; }
+    .ingredient-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 35px; }
+    .ingredient-nav a { padding: 8px 16px; border: 1px solid #ddd; color: #555; font-size: 13px; text-decoration: none; text-transform: uppercase; }
+    .ingredient-nav a:hover, .ingredient-nav a:focus { border-color: var(--recipe-green); color: var(--recipe-green); }
+    .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .recipe-card { display: flex; flex-direction: column; border: 1px solid #e8e8e8; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+    .recipe-photo { height: 190px; overflow: hidden; background: #eee; }
+    .recipe-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+    .recipe-card:hover .recipe-photo img { transform: scale(1.04); }
+    .recipe-content { display: flex; flex: 1; flex-direction: column; padding: 22px; }
+    .recipe-kicker { color: var(--recipe-green); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .recipe-content h3 { margin: 8px 0; color: #333; font-size: 20px; font-weight: 600; line-height: 1.3; }
+    .recipe-meta { margin: 0 0 12px; color: #888; font-size: 13px; }
+    .recipe-content p { margin-bottom: 12px; font-size: 14px; }
+    .recipe-includes { margin: 0 0 20px; padding-left: 18px; font-size: 14px; }
+    .recipe-includes li { margin: 3px 0; }
+    .recipe-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 16px; border-top: 1px solid #eee; }
+    .price { color: #333; font-size: 23px; font-weight: 700; white-space: nowrap; }
+    .buy-button { display: inline-block; padding: 11px 15px; border: 0; background: var(--recipe-green); color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
+    .buy-button:hover, .buy-button:focus { background: #5b850d; color: #fff; text-decoration: none; }
+    .how { padding: 50px 0; background: var(--recipe-pale); text-align: center; }
+    .how h2 { margin: 0 0 10px; color: #333; font-size: 27px; text-transform: uppercase; }
+    .how p { max-width: 720px; margin: 0 auto; font-size: 15px; }
+    .catalog-contact { padding: 48px 0; background: linear-gradient(135deg, #8eb640 0%, #779936 100%); color: white; text-align: center; }
+    .catalog-contact h2 { margin: 0 0 10px; color: white; font-size: 28px; }
+    .catalog-contact p { max-width: 650px; margin: 0 auto 20px; color: rgba(255,255,255,.9); }
+    .catalog-contact .buy-button { background: #fff; color: #526d25; }
+    .catalog-contact .buy-button:hover { background: #f1f1f1; }
+    .catalog-footer { padding: 20px 0; background: #222; color: #aaa; font-size: 13px; }
+    .catalog-footer .rowline { display: flex; justify-content: space-between; gap: 15px; }
+    .catalog-footer a { color: #ddd; }
+    @media (max-width: 991px) { .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) {
+      .catalog-hero { min-height: 300px; padding: 115px 15px 55px; }
+      .catalog-hero p { font-size: 17px; }
+      .catalog { padding: 45px 0 55px; }
+      .catalog-heading { font-size: 27px; }
+      .catalog-grid { grid-template-columns: 1fr; gap: 18px; }
+      .catalog-footer .rowline { flex-direction: column; }
+      .recipe-bottom { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="menu" class="navbar navbar-default navbar-fixed-top" aria-label="Главная навигация">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#catalog-nav" aria-expanded="false" aria-label="Открыть меню">
+          <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="./">Повар</a>
+      </div>
+      <div class="collapse navbar-collapse" id="catalog-nav">
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="./">Главная</a></li>
+          <li><a href="#catalog">Наборы</a></li>
+          <li><a href="#how">Как это работает</a></li>
+          <li><a href="./#call-reservation">Контакты</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="catalog-hero">
+    <h1>Наборы рецептов</h1>
+    <p>Подборки блюд вокруг любимых продуктов — с понятными списками ингредиентов и пошаговыми идеями для домашней кухни.</p>
+  </header>
+
+  <main>
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="container">
+        <h2 class="catalog-heading" id="catalog-title">Выберите свой набор</h2>
+        <p class="catalog-lead">Каждый набор — это цифровая подборка рецептов в формате PDF. Цены и составы ниже примерные: перед публикацией замените их на свои реальные предложения.</p>
+        <nav class="ingredient-nav" aria-label="Подборки по продуктам">
+          <a href="#chicken">Курица</a><a href="#cottage-cheese">Творог</a><a href="#vegetables">Овощи</a><a href="#oats">Овсянка</a>
+        </nav>
+        <div class="catalog-grid">
+          <article class="recipe-card" id="chicken">
+            <div class="recipe-photo"><img src="img/portfolio/01-small.jpg" alt="Домашнее блюдо из курицы"></div>
+            <div class="recipe-content">
+              <span class="recipe-kicker">Набор из курицы</span>
+              <h3>Курица на каждый день</h3>
+              <p class="recipe-meta">8 рецептов · от 20 минут</p>
+              <p>Разные варианты обеда и ужина из привычного продукта.</p>
+              <ul class="recipe-includes"><li>Курица с овощами в духовке</li><li>Нежные котлеты</li><li>Суп и ещё 5 идей</li></ul>
+              <div class="recipe-bottom"><span class="price">490 ₽</span><a class="buy-button" href="./#call-reservation">Заказать набор</a></div>
+            </div>
+          </article>
+          <article class="recipe-card" id="cottage-cheese">
+            <div class="recipe-photo"><img src="img/portfolio/05-small.jpg" alt="Завтрак с творогом, фруктами и тостом"></div>
+            <div class="recipe-content">
+              <span class="recipe-kicker">Набор из творога</span>
+              <h3>Творог: завтрак и десерт</h3>
+              <p class="recipe-meta">7 рецептов · от 15 минут</p>
+              <p>Подборка сладких и несладких блюд для разных случаев.</p>
+              <ul class="recipe-includes"><li>Сырники и запеканка</li><li>Творожный завтрак с фруктами</li><li>Ещё 4 простых рецепта</li></ul>
+              <div class="recipe-bottom"><span class="price">390 ₽</span><a class="buy-button" href="./#call-reservation">Заказать набор</a></div>
+            </div>
+          </article>
+          <article class="recipe-card" id="vegetables">
+            <div class="recipe-photo"><img src="img/portfolio/08-small.jpg" alt="Салат из свежих овощей"></div>
+            <div class="recipe-content">
+              <span class="recipe-kicker">Набор из овощей</span>
+              <h3>Овощи без скуки</h3>
+              <p class="recipe-meta">10 рецептов · от 20 минут</p>
+              <p>Идеи для запекания, супов и сытных овощных блюд.</p>
+              <ul class="recipe-includes"><li>Овощи на противне</li><li>Тёплый салат и суп-пюре</li><li>Ещё 7 сезонных идей</li></ul>
+              <div class="recipe-bottom"><span class="price">450 ₽</span><a class="buy-button" href="./#call-reservation">Заказать набор</a></div>
+            </div>
+          </article>
+          <article class="recipe-card" id="oats">
+            <div class="recipe-photo"><img src="img/portfolio/03-small.jpg" alt="Завтрак с яйцом и тостом"></div>
+            <div class="recipe-content">
+              <span class="recipe-kicker">Набор из овсянки</span>
+              <h3>Овсянка не только на завтрак</h3>
+              <p class="recipe-meta">6 рецептов · от 10 минут</p>
+              <p>Сладкие и несладкие блюда из простых продуктов.</p>
+              <ul class="recipe-includes"><li>Каша с фруктами</li><li>Домашние овсяные оладьи</li><li>Запечённый вариант и ещё 3 рецепта</li></ul>
+              <div class="recipe-bottom"><span class="price">350 ₽</span><a class="buy-button" href="./#call-reservation">Заказать набор</a></div>
+            </div>
+          </article>
+          <article class="recipe-card">
+            <div class="recipe-photo"><img src="img/portfolio/06-small.jpg" alt="Домашний завтрак на каждый день"></div>
+            <div class="recipe-content">
+              <span class="recipe-kicker">Набор на неделю</span>
+              <h3>Завтраки за 15 минут</h3>
+              <p class="recipe-meta">7 рецептов · на каждый день</p>
+              <p>Утренние блюда, для которых не нужен длинный список покупок.</p>
+              <ul class="recipe-includes"><li>Каши, омлет и тосты</li><li>Список продуктов на неделю</li><li>Идеи замен ингредиентов</li></ul>
+              <div class="recipe-bottom"><span class="price">390 ₽</span><a class="buy-button" href="./#call-reservation">Заказать набор</a></div>
+            </div>
+          </article>
+          <article class="recipe-card">
+            <div class="recipe-photo"><img src="img/portfolio/09-small.jpg" alt="Домашний ужин с овощами"></div>
+            <div class="recipe-content">
+              <span class="recipe-kicker">Большая подборка</span>
+              <h3>Домашнее меню на неделю</h3>
+              <p class="recipe-meta">14 рецептов · завтрак, обед, ужин</p>
+              <p>Сбалансированная по разнообразию подборка домашних блюд.</p>
+              <ul class="recipe-includes"><li>14 пошаговых карточек</li><li>Список покупок</li><li>Подсказки по заготовкам</li></ul>
+              <div class="recipe-bottom"><span class="price">790 ₽</span><a class="buy-button" href="./#call-reservation">Заказать набор</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="container">
+        <h2>Как получить набор</h2>
+        <p>Выберите набор и нажмите «Заказать набор», чтобы написать автору. Автор уточнит способ оплаты и после оплаты отправит вам подборку рецептов в формате PDF.</p>
+      </div>
+    </section>
+
+    <section class="catalog-contact">
+      <div class="container">
+        <h2>Не нашли нужный продукт?</h2>
+        <p>Напишите, из чего хотите готовить, — можно подготовить новую тематическую подборку.</p>
+        <a class="buy-button" href="./#call-reservation">Связаться с автором</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="catalog-footer">
+    <div class="container rowline"><span>© Повар · Наборы рецептов</span><a href="./">На главную</a></div>
+  </footer>
+  <script src="js/jquery.1.11.1.js"></script>
+  <script src="js/bootstrap.js"></script>
+</body>
+</html>
